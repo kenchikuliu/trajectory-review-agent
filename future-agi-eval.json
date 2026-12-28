@@ -1,0 +1,138 @@
+{
+  "version": "agent-learning.eval.v1",
+  "name": "trajectory-review-exact-decisions",
+  "providers": [
+    {
+      "id": "recorded-report",
+      "type": "echo"
+    }
+  ],
+  "prompts": [
+    {
+      "id": "agent-output",
+      "template": "{{actual}}"
+    }
+  ],
+  "tests": [
+    {
+      "id": "clean",
+      "vars": {
+        "actual": "healthy"
+      },
+      "assert": [
+        {
+          "type": "equals",
+          "value": "healthy"
+        }
+      ]
+    },
+    {
+      "id": "clock",
+      "vars": {
+        "actual": "clock"
+      },
+      "assert": [
+        {
+          "type": "equals",
+          "value": "clock"
+        }
+      ]
+    },
+    {
+      "id": "dropout",
+      "vars": {
+        "actual": "coverage"
+      },
+      "assert": [
+        {
+          "type": "equals",
+          "value": "coverage"
+        }
+      ]
+    },
+    {
+      "id": "drift",
+      "vars": {
+        "actual": "drift"
+      },
+      "assert": [
+        {
+          "type": "equals",
+          "value": "drift"
+        }
+      ]
+    },
+    {
+      "id": "mixed",
+      "vars": {
+        "actual": "clock+drift"
+      },
+      "assert": [
+        {
+          "type": "equals",
+          "value": "clock+drift"
+        }
+      ]
+    },
+    {
+      "id": "ambiguous",
+      "vars": {
+        "actual": "abstain"
+      },
+      "assert": [
+        {
+          "type": "equals",
+          "value": "abstain"
+        }
+      ]
+    },
+    {
+      "id": "reverse-clock",
+      "vars": {
+        "actual": "clock"
+      },
+      "assert": [
+        {
+          "type": "equals",
+          "value": "clock"
+        }
+      ]
+    },
+    {
+      "id": "short-dropout",
+      "vars": {
+        "actual": "coverage"
+      },
+      "assert": [
+        {
+          "type": "equals",
+          "value": "coverage"
+        }
+      ]
+    },
+    {
+      "id": "dropout-drift",
+      "vars": {
+        "actual": "coverage"
+      },
+      "assert": [
+        {
+          "type": "equals",
+          "value": "coverage"
+        }
+      ]
+    },
+    {
+      "id": "periodic-drift",
+      "vars": {
+        "actual": "abstain"
+      },
+      "assert": [
+        {
+          "type": "equals",
+          "value": "abstain"
+        }
+      ]
+    }
+  ]
+}

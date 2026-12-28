@@ -1,0 +1,143 @@
+{
+  "cases": 10,
+  "matchingDecisions": 10,
+  "ungatedMatchingDecisions": 7,
+  "evidenceReferencesValid": true,
+  "invalidInputAndApprovalTested": true,
+  "rows": [
+    {
+      "id": "clean",
+      "expected": [
+        "healthy"
+      ],
+      "actual": [
+        "healthy"
+      ],
+      "ungated": [
+        "healthy"
+      ],
+      "validReferences": true
+    },
+    {
+      "id": "clock",
+      "expected": [
+        "clock"
+      ],
+      "actual": [
+        "clock"
+      ],
+      "ungated": [
+        "clock"
+      ],
+      "validReferences": true
+    },
+    {
+      "id": "dropout",
+      "expected": [
+        "coverage"
+      ],
+      "actual": [
+        "coverage"
+      ],
+      "ungated": [
+        "coverage"
+      ],
+      "validReferences": true
+    },
+    {
+      "id": "drift",
+      "expected": [
+        "drift"
+      ],
+      "actual": [
+        "drift"
+      ],
+      "ungated": [
+        "drift"
+      ],
+      "validReferences": true
+    },
+    {
+      "id": "mixed",
+      "expected": [
+        "clock",
+        "drift"
+      ],
+      "actual": [
+        "clock",
+        "drift"
+      ],
+      "ungated": [
+        "clock",
+        "drift"
+      ],
+      "validReferences": true
+    },
+    {
+      "id": "ambiguous",
+      "expected": [
+        "abstain"
+      ],
+      "actual": [
+        "abstain"
+      ],
+      "ungated": [
+        "healthy"
+      ],
+      "validReferences": true
+    },
+    {
+      "id": "reverse-clock",
+      "expected": [
+        "clock"
+      ],
+      "actual": [
+        "clock"
+      ],
+      "ungated": [
+        "clock"
+      ],
+      "validReferences": true
+    },
+    {
+      "id": "short-dropout",
+      "expected": [
+        "coverage"
+      ],
+      "actual": [
+        "coverage"
+      ],
+      "ungated": [
+        "coverage"
+      ],
+      "validReferences": true
+    },
+    {
+      "id": "dropout-drift",
+      "expected": [
+        "coverage"
+      ],
+      "actual": [
+        "coverage"
+      ],
+      "ungated": [
+        "coverage",
+        "drift"
+      ],
+      "validReferences": true
+    },
+    {
+      "id": "periodic-drift",
+      "expected": [
+        "abstain"
+      ],
+      "actual": [
+        "abstain"
+      ],
+      "ungated": [
+        "drift"
+      ],
+      "validReferences": true
+    }
+  ]
+}

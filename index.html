@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review timestamp alignment, tracking coverage, and position residuals for two robot trajectories.">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+  <title>Trajectory Review</title>
+</head>
+<body>
+  <header><div class="shell"><span>Robotics evaluation</span><h1>Trajectory Review</h1></div></header>
+  <main class="shell">
+    <section class="panel" aria-labelledby="run-title">
+      <h2 id="run-title">Run inputs</h2>
+      <div class="controls">
+        <label for="sample">Synthetic demo</label>
+        <select id="sample"></select>
+        <button id="run">Review trajectory</button>
+      </div>
+      <details><summary>Use your own two pose files</summary>
+        <p>Use TUM rows with timestamps in seconds and positions in metres. Files stay in this tab.</p>
+        <div class="files"><label>Reference <input id="reference" type="file"></label><label>Estimate <input id="estimate" type="file"></label></div>
+        <button id="run-files" class="secondary" disabled>Review these files</button>
+      </details>
+      <p id="status" role="status"></p>
+    </section>
+    <div class="results">
+      <section class="panel"><h2>Findings</h2><div id="findings"></div></section>
+      <section class="panel"><h2>Review trace</h2><ol id="trace"></ol></section>
+    </div>
+    <section class="panel" id="plot-panel" hidden><h2>Position residual over time</h2><canvas id="plot" width="950" height="250" role="img" aria-label="Position residual in metres versus time in seconds"></canvas></section>
+    <section class="panel"><h2>Evidence</h2><dl id="evidence"></dl></section>
+    <section class="panel footer"><p id="scope"></p><div><button id="approve" class="secondary" disabled>Approve report</button><button id="export" disabled>Download JSON</button></div></section>
+  </main>
+</body>
+</html>
