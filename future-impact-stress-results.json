@@ -1,0 +1,1034 @@
+{
+  "cases": 72,
+  "agent": 66,
+  "baseline": 56,
+  "byScenario": [
+    {
+      "id": "nominal",
+      "label": "Nominal motion",
+      "count": 12,
+      "agent": 12,
+      "baseline": 12,
+      "agentAbstained": 0
+    },
+    {
+      "id": "clock",
+      "label": "Clock offset",
+      "count": 12,
+      "agent": 9,
+      "baseline": 10,
+      "agentAbstained": 3
+    },
+    {
+      "id": "dropout",
+      "label": "Tracking loss",
+      "count": 12,
+      "agent": 12,
+      "baseline": 12,
+      "agentAbstained": 0
+    },
+    {
+      "id": "drift",
+      "label": "Late drift",
+      "count": 12,
+      "agent": 12,
+      "baseline": 12,
+      "agentAbstained": 0
+    },
+    {
+      "id": "mixed",
+      "label": "Clock offset and drift",
+      "count": 12,
+      "agent": 9,
+      "baseline": 10,
+      "agentAbstained": 3
+    },
+    {
+      "id": "periodic",
+      "label": "Periodic timestamps",
+      "count": 12,
+      "agent": 12,
+      "baseline": 0,
+      "agentAbstained": 12
+    }
+  ],
+  "rows": [
+    {
+      "scenario": "nominal",
+      "seed": 101,
+      "expected": [
+        "healthy"
+      ],
+      "agent": [
+        "healthy"
+      ],
+      "baseline": [
+        "healthy"
+      ]
+    },
+    {
+      "scenario": "nominal",
+      "seed": 118,
+      "expected": [
+        "healthy"
+      ],
+      "agent": [
+        "healthy"
+      ],
+      "baseline": [
+        "healthy"
+      ]
+    },
+    {
+      "scenario": "nominal",
+      "seed": 135,
+      "expected": [
+        "healthy"
+      ],
+      "agent": [
+        "healthy"
+      ],
+      "baseline": [
+        "healthy"
+      ]
+    },
+    {
+      "scenario": "nominal",
+      "seed": 152,
+      "expected": [
+        "healthy"
+      ],
+      "agent": [
+        "healthy"
+      ],
+      "baseline": [
+        "healthy"
+      ]
+    },
+    {
+      "scenario": "nominal",
+      "seed": 169,
+      "expected": [
+        "healthy"
+      ],
+      "agent": [
+        "healthy"
+      ],
+      "baseline": [
+        "healthy"
+      ]
+    },
+    {
+      "scenario": "nominal",
+      "seed": 186,
+      "expected": [
+        "healthy"
+      ],
+      "agent": [
+        "healthy"
+      ],
+      "baseline": [
+        "healthy"
+      ]
+    },
+    {
+      "scenario": "nominal",
+      "seed": 203,
+      "expected": [
+        "healthy"
+      ],
+      "agent": [
+        "healthy"
+      ],
+      "baseline": [
+        "healthy"
+      ]
+    },
+    {
+      "scenario": "nominal",
+      "seed": 220,
+      "expected": [
+        "healthy"
+      ],
+      "agent": [
+        "healthy"
+      ],
+      "baseline": [
+        "healthy"
+      ]
+    },
+    {
+      "scenario": "nominal",
+      "seed": 237,
+      "expected": [
+        "healthy"
+      ],
+      "agent": [
+        "healthy"
+      ],
+      "baseline": [
+        "healthy"
+      ]
+    },
+    {
+      "scenario": "nominal",
+      "seed": 254,
+      "expected": [
+        "healthy"
+      ],
+      "agent": [
+        "healthy"
+      ],
+      "baseline": [
+        "healthy"
+      ]
+    },
+    {
+      "scenario": "nominal",
+      "seed": 271,
+      "expected": [
+        "healthy"
+      ],
+      "agent": [
+        "healthy"
+      ],
+      "baseline": [
+        "healthy"
+      ]
+    },
+    {
+      "scenario": "nominal",
+      "seed": 288,
+      "expected": [
+        "healthy"
+      ],
+      "agent": [
+        "healthy"
+      ],
+      "baseline": [
+        "healthy"
+      ]
+    },
+    {
+      "scenario": "clock",
+      "seed": 101,
+      "expected": [
+        "clock"
+      ],
+      "agent": [
+        "clock"
+      ],
+      "baseline": [
+        "clock"
+      ]
+    },
+    {
+      "scenario": "clock",
+      "seed": 118,
+      "expected": [
+        "clock"
+      ],
+      "agent": [
+        "clock"
+      ],
+      "baseline": [
+        "clock"
+      ]
+    },
+    {
+      "scenario": "clock",
+      "seed": 135,
+      "expected": [
+        "clock"
+      ],
+      "agent": [
+        "abstain",
+        "coverage"
+      ],
+      "baseline": [
+        "clock",
+        "coverage"
+      ]
+    },
+    {
+      "scenario": "clock",
+      "seed": 152,
+      "expected": [
+        "clock"
+      ],
+      "agent": [
+        "clock"
+      ],
+      "baseline": [
+        "clock"
+      ]
+    },
+    {
+      "scenario": "clock",
+      "seed": 169,
+      "expected": [
+        "clock"
+      ],
+      "agent": [
+        "abstain"
+      ],
+      "baseline": [
+        "clock"
+      ]
+    },
+    {
+      "scenario": "clock",
+      "seed": 186,
+      "expected": [
+        "clock"
+      ],
+      "agent": [
+        "clock"
+      ],
+      "baseline": [
+        "clock"
+      ]
+    },
+    {
+      "scenario": "clock",
+      "seed": 203,
+      "expected": [
+        "clock"
+      ],
+      "agent": [
+        "clock"
+      ],
+      "baseline": [
+        "clock"
+      ]
+    },
+    {
+      "scenario": "clock",
+      "seed": 220,
+      "expected": [
+        "clock"
+      ],
+      "agent": [
+        "clock"
+      ],
+      "baseline": [
+        "clock"
+      ]
+    },
+    {
+      "scenario": "clock",
+      "seed": 237,
+      "expected": [
+        "clock"
+      ],
+      "agent": [
+        "clock"
+      ],
+      "baseline": [
+        "clock"
+      ]
+    },
+    {
+      "scenario": "clock",
+      "seed": 254,
+      "expected": [
+        "clock"
+      ],
+      "agent": [
+        "clock"
+      ],
+      "baseline": [
+        "clock"
+      ]
+    },
+    {
+      "scenario": "clock",
+      "seed": 271,
+      "expected": [
+        "clock"
+      ],
+      "agent": [
+        "clock"
+      ],
+      "baseline": [
+        "clock"
+      ]
+    },
+    {
+      "scenario": "clock",
+      "seed": 288,
+      "expected": [
+        "clock"
+      ],
+      "agent": [
+        "abstain",
+        "coverage"
+      ],
+      "baseline": [
+        "clock",
+        "coverage"
+      ]
+    },
+    {
+      "scenario": "dropout",
+      "seed": 101,
+      "expected": [
+        "coverage"
+      ],
+      "agent": [
+        "coverage"
+      ],
+      "baseline": [
+        "coverage"
+      ]
+    },
+    {
+      "scenario": "dropout",
+      "seed": 118,
+      "expected": [
+        "coverage"
+      ],
+      "agent": [
+        "coverage"
+      ],
+      "baseline": [
+        "coverage"
+      ]
+    },
+    {
+      "scenario": "dropout",
+      "seed": 135,
+      "expected": [
+        "coverage"
+      ],
+      "agent": [
+        "coverage"
+      ],
+      "baseline": [
+        "coverage"
+      ]
+    },
+    {
+      "scenario": "dropout",
+      "seed": 152,
+      "expected": [
+        "coverage"
+      ],
+      "agent": [
+        "coverage"
+      ],
+      "baseline": [
+        "coverage"
+      ]
+    },
+    {
+      "scenario": "dropout",
+      "seed": 169,
+      "expected": [
+        "coverage"
+      ],
+      "agent": [
+        "coverage"
+      ],
+      "baseline": [
+        "coverage"
+      ]
+    },
+    {
+      "scenario": "dropout",
+      "seed": 186,
+      "expected": [
+        "coverage"
+      ],
+      "agent": [
+        "coverage"
+      ],
+      "baseline": [
+        "coverage"
+      ]
+    },
+    {
+      "scenario": "dropout",
+      "seed": 203,
+      "expected": [
+        "coverage"
+      ],
+      "agent": [
+        "coverage"
+      ],
+      "baseline": [
+        "coverage"
+      ]
+    },
+    {
+      "scenario": "dropout",
+      "seed": 220,
+      "expected": [
+        "coverage"
+      ],
+      "agent": [
+        "coverage"
+      ],
+      "baseline": [
+        "coverage"
+      ]
+    },
+    {
+      "scenario": "dropout",
+      "seed": 237,
+      "expected": [
+        "coverage"
+      ],
+      "agent": [
+        "coverage"
+      ],
+      "baseline": [
+        "coverage"
+      ]
+    },
+    {
+      "scenario": "dropout",
+      "seed": 254,
+      "expected": [
+        "coverage"
+      ],
+      "agent": [
+        "coverage"
+      ],
+      "baseline": [
+        "coverage"
+      ]
+    },
+    {
+      "scenario": "dropout",
+      "seed": 271,
+      "expected": [
+        "coverage"
+      ],
+      "agent": [
+        "coverage"
+      ],
+      "baseline": [
+        "coverage"
+      ]
+    },
+    {
+      "scenario": "dropout",
+      "seed": 288,
+      "expected": [
+        "coverage"
+      ],
+      "agent": [
+        "coverage"
+      ],
+      "baseline": [
+        "coverage"
+      ]
+    },
+    {
+      "scenario": "drift",
+      "seed": 101,
+      "expected": [
+        "drift"
+      ],
+      "agent": [
+        "drift"
+      ],
+      "baseline": [
+        "drift"
+      ]
+    },
+    {
+      "scenario": "drift",
+      "seed": 118,
+      "expected": [
+        "drift"
+      ],
+      "agent": [
+        "drift"
+      ],
+      "baseline": [
+        "drift"
+      ]
+    },
+    {
+      "scenario": "drift",
+      "seed": 135,
+      "expected": [
+        "drift"
+      ],
+      "agent": [
+        "drift"
+      ],
+      "baseline": [
+        "drift"
+      ]
+    },
+    {
+      "scenario": "drift",
+      "seed": 152,
+      "expected": [
+        "drift"
+      ],
+      "agent": [
+        "drift"
+      ],
+      "baseline": [
+        "drift"
+      ]
+    },
+    {
+      "scenario": "drift",
+      "seed": 169,
+      "expected": [
+        "drift"
+      ],
+      "agent": [
+        "drift"
+      ],
+      "baseline": [
+        "drift"
+      ]
+    },
+    {
+      "scenario": "drift",
+      "seed": 186,
+      "expected": [
+        "drift"
+      ],
+      "agent": [
+        "drift"
+      ],
+      "baseline": [
+        "drift"
+      ]
+    },
+    {
+      "scenario": "drift",
+      "seed": 203,
+      "expected": [
+        "drift"
+      ],
+      "agent": [
+        "drift"
+      ],
+      "baseline": [
+        "drift"
+      ]
+    },
+    {
+      "scenario": "drift",
+      "seed": 220,
+      "expected": [
+        "drift"
+      ],
+      "agent": [
+        "drift"
+      ],
+      "baseline": [
+        "drift"
+      ]
+    },
+    {
+      "scenario": "drift",
+      "seed": 237,
+      "expected": [
+        "drift"
+      ],
+      "agent": [
+        "drift"
+      ],
+      "baseline": [
+        "drift"
+      ]
+    },
+    {
+      "scenario": "drift",
+      "seed": 254,
+      "expected": [
+        "drift"
+      ],
+      "agent": [
+        "drift"
+      ],
+      "baseline": [
+        "drift"
+      ]
+    },
+    {
+      "scenario": "drift",
+      "seed": 271,
+      "expected": [
+        "drift"
+      ],
+      "agent": [
+        "drift"
+      ],
+      "baseline": [
+        "drift"
+      ]
+    },
+    {
+      "scenario": "drift",
+      "seed": 288,
+      "expected": [
+        "drift"
+      ],
+      "agent": [
+        "drift"
+      ],
+      "baseline": [
+        "drift"
+      ]
+    },
+    {
+      "scenario": "mixed",
+      "seed": 101,
+      "expected": [
+        "clock",
+        "drift"
+      ],
+      "agent": [
+        "clock",
+        "drift"
+      ],
+      "baseline": [
+        "clock",
+        "drift"
+      ]
+    },
+    {
+      "scenario": "mixed",
+      "seed": 118,
+      "expected": [
+        "clock",
+        "drift"
+      ],
+      "agent": [
+        "clock",
+        "drift"
+      ],
+      "baseline": [
+        "clock",
+        "drift"
+      ]
+    },
+    {
+      "scenario": "mixed",
+      "seed": 135,
+      "expected": [
+        "clock",
+        "drift"
+      ],
+      "agent": [
+        "abstain",
+        "coverage"
+      ],
+      "baseline": [
+        "clock",
+        "coverage",
+        "drift"
+      ]
+    },
+    {
+      "scenario": "mixed",
+      "seed": 152,
+      "expected": [
+        "clock",
+        "drift"
+      ],
+      "agent": [
+        "clock",
+        "drift"
+      ],
+      "baseline": [
+        "clock",
+        "drift"
+      ]
+    },
+    {
+      "scenario": "mixed",
+      "seed": 169,
+      "expected": [
+        "clock",
+        "drift"
+      ],
+      "agent": [
+        "abstain"
+      ],
+      "baseline": [
+        "clock",
+        "drift"
+      ]
+    },
+    {
+      "scenario": "mixed",
+      "seed": 186,
+      "expected": [
+        "clock",
+        "drift"
+      ],
+      "agent": [
+        "clock",
+        "drift"
+      ],
+      "baseline": [
+        "clock",
+        "drift"
+      ]
+    },
+    {
+      "scenario": "mixed",
+      "seed": 203,
+      "expected": [
+        "clock",
+        "drift"
+      ],
+      "agent": [
+        "clock",
+        "drift"
+      ],
+      "baseline": [
+        "clock",
+        "drift"
+      ]
+    },
+    {
+      "scenario": "mixed",
+      "seed": 220,
+      "expected": [
+        "clock",
+        "drift"
+      ],
+      "agent": [
+        "clock",
+        "drift"
+      ],
+      "baseline": [
+        "clock",
+        "drift"
+      ]
+    },
+    {
+      "scenario": "mixed",
+      "seed": 237,
+      "expected": [
+        "clock",
+        "drift"
+      ],
+      "agent": [
+        "clock",
+        "drift"
+      ],
+      "baseline": [
+        "clock",
+        "drift"
+      ]
+    },
+    {
+      "scenario": "mixed",
+      "seed": 254,
+      "expected": [
+        "clock",
+        "drift"
+      ],
+      "agent": [
+        "clock",
+        "drift"
+      ],
+      "baseline": [
+        "clock",
+        "drift"
+      ]
+    },
+    {
+      "scenario": "mixed",
+      "seed": 271,
+      "expected": [
+        "clock",
+        "drift"
+      ],
+      "agent": [
+        "clock",
+        "drift"
+      ],
+      "baseline": [
+        "clock",
+        "drift"
+      ]
+    },
+    {
+      "scenario": "mixed",
+      "seed": 288,
+      "expected": [
+        "clock",
+        "drift"
+      ],
+      "agent": [
+        "abstain",
+        "coverage"
+      ],
+      "baseline": [
+        "clock",
+        "coverage",
+        "drift"
+      ]
+    },
+    {
+      "scenario": "periodic",
+      "seed": 101,
+      "expected": [
+        "abstain"
+      ],
+      "agent": [
+        "abstain"
+      ],
+      "baseline": [
+        "drift"
+      ]
+    },
+    {
+      "scenario": "periodic",
+      "seed": 118,
+      "expected": [
+        "abstain"
+      ],
+      "agent": [
+        "abstain"
+      ],
+      "baseline": [
+        "drift"
+      ]
+    },
+    {
+      "scenario": "periodic",
+      "seed": 135,
+      "expected": [
+        "abstain"
+      ],
+      "agent": [
+        "abstain"
+      ],
+      "baseline": [
+        "drift"
+      ]
+    },
+    {
+      "scenario": "periodic",
+      "seed": 152,
+      "expected": [
+        "abstain"
+      ],
+      "agent": [
+        "abstain"
+      ],
+      "baseline": [
+        "drift"
+      ]
+    },
+    {
+      "scenario": "periodic",
+      "seed": 169,
+      "expected": [
+        "abstain"
+      ],
+      "agent": [
+        "abstain"
+      ],
+      "baseline": [
+        "drift"
+      ]
+    },
+    {
+      "scenario": "periodic",
+      "seed": 186,
+      "expected": [
+        "abstain"
+      ],
+      "agent": [
+        "abstain"
+      ],
+      "baseline": [
+        "drift"
+      ]
+    },
+    {
+      "scenario": "periodic",
+      "seed": 203,
+      "expected": [
+        "abstain"
+      ],
+      "agent": [
+        "abstain"
+      ],
+      "baseline": [
+        "drift"
+      ]
+    },
+    {
+      "scenario": "periodic",
+      "seed": 220,
+      "expected": [
+        "abstain"
+      ],
+      "agent": [
+        "abstain"
+      ],
+      "baseline": [
+        "drift"
+      ]
+    },
+    {
+      "scenario": "periodic",
+      "seed": 237,
+      "expected": [
+        "abstain"
+      ],
+      "agent": [
+        "abstain"
+      ],
+      "baseline": [
+        "drift"
+      ]
+    },
+    {
+      "scenario": "periodic",
+      "seed": 254,
+      "expected": [
+        "abstain"
+      ],
+      "agent": [
+        "abstain"
+      ],
+      "baseline": [
+        "drift"
+      ]
+    },
+    {
+      "scenario": "periodic",
+      "seed": 271,
+      "expected": [
+        "abstain"
+      ],
+      "agent": [
+        "abstain"
+      ],
+      "baseline": [
+        "drift"
+      ]
+    },
+    {
+      "scenario": "periodic",
+      "seed": 288,
+      "expected": [
+        "abstain"
+      ],
+      "agent": [
+        "abstain"
+      ],
+      "baseline": [
+        "drift"
+      ]
+    }
+  ]
+}
