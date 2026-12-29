@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trajectory Review | Compare runs</title>
+<style>
+:root {
+  color-scheme: light;
+  font: 16px/1.5 Inter, "Segoe UI", sans-serif;
+  color: #183239;
+  background: #ecf2f0;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(100% - 2rem, 880px); margin: 44px auto; }
+header { padding: 0 3px; margin-bottom: 27px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.45rem); letter-spacing: -.065em; line-height: 1.04; }
+header p { color: #426064; margin-top: 13px; }
+h2 { font-size: 1.27rem; }
+.card { background: #fff; border: 1px solid #c8d8d4; border-radius: 14px; padding: 22px; margin-bottom: 14px; }
+.section-title, .controls { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.section-title label { display: grid; font-size: .81rem; gap: 4px; }
+label { font-weight: 600; }
+.files { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.files label { display: grid; gap: 6px; background: #f1f6f4; padding: 12px; border-radius: 8px; }
+input, select, button { font: inherit; }
+input[type=file] { width: 100%; color: #37585a; font-size: .84rem; }
+input::file-selector-button, select, input[type=number] { color: #17383a; background: white; padding: 5px 8px; border: 1px solid #9eada9; border-radius: 5px; }
+.controls { font-size: .88rem; padding: 16px 0 13px; align-items: center; }
+.check { display: flex; gap: 7px; align-items: flex-start; }
+.check input { margin-top: 4px; accent-color: #17675c; }
+.units { white-space: nowrap; }
+input[type=number] { width: 5.4em; }
+.helper { color: #4d6460; font-size: .85rem; }
+a { color: #1b6b60; }
+button { background: #185f55; color: white; border: 0; border-radius: 6px; padding: 8px 13px; font-weight: 600; }
+button:disabled { background: #e5ece9; color: #51645e; }
+:focus-visible { outline: 3px solid #226ea0; outline-offset: 3px; }
+.status { background: #edf3f1; border-left: 4px solid #6b837a; border-radius: 5px; padding: 12px 14px; margin: 16px 0 0; }
+.status strong { display: block; color: #17383a; margin-bottom: 4px; }
+.status[data-state=review] { border-color: #9c601b; background: #fbf1dd; }
+.status[data-state=ready] { border-color: #17675c; background: #e7f4ec; }
+table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: .88rem; }
+caption { text-align: left; color: #425d5a; margin: 0 0 6px 0; font-weight: 600; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #dde7e3; overflow-wrap: anywhere; }
+thead th { background: #f1f6f4; }
+@media (max-width: 580px) {
+  main { margin: 25px auto; }
+  .card { padding: 15px; }
+  .setup .section-title, .controls { align-items: stretch; flex-direction: column; }
+  .files { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Compare trajectory runs</h1>
+    <p>Review an approved baseline and candidate before merging a localization change.</p>
+  </header>
+  <section class="card setup" aria-labelledby="reports-heading">
+    <div class="section-title">
+      <h2 id="reports-heading">Run reports</h2>
+      <label>Try a synthetic pair
+        <select id="example">
+          <option value="">Select a scenario</option>
+          <option value="nominal">Comparable runs</option>
+          <option value="drift">Candidate drift</option>
+          <option value="dropout">Candidate tracking loss</option>
+        </select>
+      </label>
+    </div>
+    <div class="files">
+      <label>Baseline report <input id="baseline" type="file" accept=".json,application/json"></label>
+      <label>Candidate report <input id="candidate" type="file" accept=".json,application/json"></label>
+    </div>
+    <div class="controls">
+      <label class="check"><input id="comparable" type="checkbox"> Both runs share the same reference and coordinate frame.</label>
+      <label>Late error increase to flag <span class="units"><input id="threshold" type="number" min="0" max="10" step="0.01" value="0.10"> m</span></label>
+    </div>
+    <p class="helper">Use approved JSON exports from <a href="https://github.com/kenchikuliu/trajectory-review-agent">Trajectory Review</a>. Reports stay on this device.</p>
+  </section>
+  <section class="card result" aria-labelledby="result-heading">
+    <div class="section-title">
+      <h2 id="result-heading">Release review</h2>
+      <button id="download" type="button" disabled>Export Markdown</button>
+    </div>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <div id="metrics" hidden>
+      <table>
+        <caption>Evidence from the two runs</caption>
+        <thead><tr><th scope="col">Measurement</th><th scope="col">Baseline</th><th scope="col">Candidate</th></tr></thead>
+        <tbody id="values"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script>
+window.trajectoryExamples = {
+  "nominal": {
+    "baseline": {
+      "schema": "trajectory-review/v1",
+      "approval": "approved",
+      "evidence": [
+        {
+          "id": "coverage",
+          "label": "Reference poses matched",
+          "value": 100,
+          "unit": "%"
+        },
+        {
+          "id": "matches",
+          "label": "Matched poses",
+          "value": 136,
+          "unit": "poses"
+        },
+        {
+          "id": "tolerance",
+          "label": "Matching tolerance",
+          "value": 25,
+          "unit": "ms"
+        },
+        {
+          "id": "ambiguity",
+          "label": "Similar timestamp solutions",
+          "value": "One preferred",
+          "unit": ""
+        },
+        {
+          "id": "correction",
+          "label": "Timestamp correction",
+          "value": 0,
+          "unit": "ms"
+        },
+        {
+          "id": "early",
+          "label": "Early median position residual",
+          "value": 0.007858431220669966,
+          "unit": "m"
+        },
+        {
+          "id": "late",
+          "label": "Late median position residual",
+          "value": 0.007960961703839475,
+          "unit": "m"
+        },
+        {
+          "id": "rmse",
+          "label": "Position RMSE",
+          "value": 0.008003241549154798,
+          "unit": "m"
+        }
+      ],
+      "findings": [
+        {
+          "kind": "healthy",
+          "title": "No configured threshold triggered",
+          "evidence": [
+            "coverage",
+            "rmse"
+          ],
+          "next": "Check the residual plot for localized failures before approving the run."
+        }
+      ]
+    },
+    "candidate": {
+      "schema": "trajectory-review/v1",
+      "approval": "approved",
+      "evidence": [
+        {
+          "id": "coverage",
+          "label": "Reference poses matched",
+          "value": 100,
+          "unit": "%"
+        },
+        {
+          "id": "matches",
+          "label": "Matched poses",
+          "value": 136,
+          "unit": "poses"
+        },
+        {
+          "id": "tolerance",
+          "label": "Matching tolerance",
+          "value": 25,
+          "unit": "ms"
+        },
+        {
+          "id": "ambiguity",
+          "label": "Similar timestamp solutions",
+          "value": "One preferred",
+          "unit": ""
+        },
+        {
+          "id": "correction",
+          "label": "Timestamp correction",
+          "value": -165,
+          "unit": "ms"
+        },
+        {
+          "id": "early",
+          "label": "Early median position residual",
+          "value": 0.007858431220669966,
+          "unit": "m"
+        },
+        {
+          "id": "late",
+          "label": "Late median position residual",
+          "value": 0.007960961703839475,
+          "unit": "m"
+        },
+        {
+          "id": "rmse",
+          "label": "Position RMSE",
+          "value": 0.008003241549154798,
+          "unit": "m"
+        }
+      ],
+      "findings": [
+        {
+          "kind": "clock",
+          "title": "Clock correction needs review",
+          "evidence": [
+            "correction",
+            "matches"
+          ],
+          "next": "Verify the proposed correction against sensor timestamps."
+        }
+      ]
+    },
+    "names": {
+      "baseline": "Synthetic baseline",
+      "candidate": "Synthetic candidate · corrected clock"
+    }
+  },
+  "drift": {
+    "baseline": {
+      "schema": "trajectory-review/v1",
+      "approval": "approved",
+      "evidence": [
+        {
+          "id": "coverage",
+          "label": "Reference poses matched",
+          "value": 100,
+          "unit": "%"
+        },
+        {
+          "id": "matches",
+          "label": "Matched poses",
+          "value": 136,
+          "unit": "poses"
+        },
+        {
+          "id": "tolerance",
+          "label": "Matching tolerance",
+          "value": 25,
+          "unit": "ms"
+        },
+        {
+          "id": "ambiguity",
+          "label": "Similar timestamp solutions",
+          "value": "One preferred",
+          "unit": ""
+        },
+        {
+          "id": "correction",
+          "label": "Timestamp correction",
+          "value": 0,
+          "unit": "ms"
+        },
+        {
+          "id": "early",
+          "label": "Early median position residual",
+          "value": 0.007858431220669966,
+          "unit": "m"
+        },
+        {
+          "id": "late",
+          "label": "Late median position residual",
+          "value": 0.007960961703839475,
+          "unit": "m"
+        },
+        {
+          "id": "rmse",
+          "label": "Position RMSE",
+          "value": 0.008003241549154798,
+          "unit": "m"
+        }
+      ],
+      "findings": [
+        {
+          "kind": "healthy",
+          "title": "No configured threshold triggered",
+          "evidence": [
+            "coverage",
+            "rmse"
+          ],
+          "next": "Check the residual plot for localized failures before approving the run."
+        }
+      ]
+    },
+    "candidate": {
+      "schema": "trajectory-review/v1",
+      "approval": "approved",
+      "evidence": [
+        {
+          "id": "coverage",
+          "label": "Reference poses matched",
+          "value": 100,
+          "unit": "%"
+        },
+        {
+          "id": "matches",
+          "label": "Matched poses",
+          "value": 136,
+          "unit": "poses"
+        },
+        {
+          "id": "tolerance",
+          "label": "Matching tolerance",
+          "value": 25,
+          "unit": "ms"
+        },
+        {
+          "id": "ambiguity",
+          "label": "Similar timestamp solutions",
+          "value": "One preferred",
+          "unit": ""
+        },
+        {
+          "id": "correction",
+          "label": "Timestamp correction",
+          "value": 0,
+          "unit": "ms"
+        },
+        {
+          "id": "early",
+          "label": "Early median position residual",
+          "value": 0.011456807648730125,
+          "unit": "m"
+        },
+        {
+          "id": "late",
+          "label": "Late median position residual",
+          "value": 0.7062778846201401,
+          "unit": "m"
+        },
+        {
+          "id": "rmse",
+          "label": "Position RMSE",
+          "value": 0.38811201722584887,
+          "unit": "m"
+        }
+      ],
+      "findings": [
+        {
+          "kind": "drift",
+          "title": "Position residual grows late in the run",
+          "evidence": [
+            "early",
+            "late",
+            "coverage"
+          ],
+          "next": "Inspect the late interval for drift or a tracking failure."
+        }
+      ]
+    },
+    "names": {
+      "baseline": "Synthetic baseline",
+      "candidate": "Synthetic candidate · late drift"
+    }
+  },
+  "dropout": {
+    "baseline": {
+      "schema": "trajectory-review/v1",
+      "approval": "approved",
+      "evidence": [
+        {
+          "id": "coverage",
+          "label": "Reference poses matched",
+          "value": 100,
+          "unit": "%"
+        },
+        {
+          "id": "matches",
+          "label": "Matched poses",
+          "value": 136,
+          "unit": "poses"
+        },
+        {
+          "id": "tolerance",
+          "label": "Matching tolerance",
+          "value": 25,
+          "unit": "ms"
+        },
+        {
+          "id": "ambiguity",
+          "label": "Similar timestamp solutions",
+          "value": "One preferred",
+          "unit": ""
+        },
+        {
+          "id": "correction",
+          "label": "Timestamp correction",
+          "value": 0,
+          "unit": "ms"
+        },
+        {
+          "id": "early",
+          "label": "Early median position residual",
+          "value": 0.007858431220669966,
+          "unit": "m"
+        },
+        {
+          "id": "late",
+          "label": "Late median position residual",
+          "value": 0.007960961703839475,
+          "unit": "m"
+        },
+        {
+          "id": "rmse",
+          "label": "Position RMSE",
+          "value": 0.008003241549154798,
+          "unit": "m"
+        }
+      ],
+      "findings": [
+        {
+          "kind": "healthy",
+          "title": "No configured threshold triggered",
+          "evidence": [
+            "coverage",
+            "rmse"
+          ],
+          "next": "Check the residual plot for localized failures before approving the run."
+        }
+      ]
+    },
+    "candidate": {
+      "schema": "trajectory-review/v1",
+      "approval": "approved",
+      "evidence": [
+        {
+          "id": "coverage",
+          "label": "Reference poses matched",
+          "value": 66.91176470588235,
+          "unit": "%"
+        },
+        {
+          "id": "matches",
+          "label": "Matched poses",
+          "value": 91,
+          "unit": "poses"
+        },
+        {
+          "id": "tolerance",
+          "label": "Matching tolerance",
+          "value": 25,
+          "unit": "ms"
+        },
+        {
+          "id": "ambiguity",
+          "label": "Similar timestamp solutions",
+          "value": "One preferred",
+          "unit": ""
+        },
+        {
+          "id": "correction",
+          "label": "Timestamp correction",
+          "value": 0,
+          "unit": "ms"
+        }
+      ],
+      "findings": [
+        {
+          "kind": "coverage",
+          "title": "Tracking coverage is too low",
+          "evidence": [
+            "coverage",
+            "matches"
+          ],
+          "next": "Inspect dropped frames and the interval covered by both recordings."
+        }
+      ]
+    },
+    "names": {
+      "baseline": "Synthetic baseline",
+      "candidate": "Synthetic candidate · tracking loss"
+    }
+  }
+};
+
+</script>
+<script>
+"use strict";
+
+const baselineInput = document.querySelector("#baseline");
+const candidateInput = document.querySelector("#candidate");
+const example = document.querySelector("#example");
+const comparable = document.querySelector("#comparable");
+const threshold = document.querySelector("#threshold");
+const status = document.querySelector("#status");
+const download = document.querySelector("#download");
+const metrics = document.querySelector("#metrics");
+const values = document.querySelector("#values");
+const reports = { baseline: null, candidate: null };
+const errors = { baseline: "", candidate: "" };
+const revisions = { baseline: 0, candidate: 0 };
+const formatMetres = value => value === undefined ? "Withheld" : `${value.toFixed(3)} m`;
+let exportText = "";
+
+function extractApproved(report, name) {
+  if (report?.schema !== "trajectory-review/v1" || report.approval !== "approved"
+    || !Array.isArray(report.evidence) || !Array.isArray(report.findings)) {
+    throw new Error("Use an approved Trajectory Review JSON export.");
+  }
+  const fields = new Map(report.evidence.map(item => [item?.id, item?.value]));
+  if (fields.size !== report.evidence.length) throw new Error("The report contains duplicate evidence fields.");
+  const coverage = fields.get("coverage");
+  const matches = fields.get("matches");
+  const timing = fields.get("ambiguity");
+  if (!Number.isFinite(coverage) || coverage < 0 || coverage > 100
+    || !Number.isInteger(matches) || matches < 0 || !["Multiple", "One preferred"].includes(timing)) {
+    throw new Error("The report is missing valid timing or coverage evidence.");
+  }
+  const labels = report.findings.map(finding => finding?.kind);
+  if (!labels.length || labels.some(label => !["clock", "coverage", "drift", "abstain", "healthy"].includes(label))) {
+    throw new Error("The report has invalid review findings.");
+  }
+  const withheld = timing === "Multiple" || coverage < 85 || matches < 8
+    || labels.includes("abstain") || labels.includes("coverage");
+  const validResidual = key => typeof fields.get(key) === "number"
+    && Number.isFinite(fields.get(key)) && fields.get(key) >= 0;
+  if (!withheld && !["early", "late", "rmse"].every(validResidual)) {
+    throw new Error("The report is missing valid position residuals.");
+  }
+  return { name, coverage, matches, timing, labels, withheld,
+    early: withheld ? undefined : fields.get("early"), late: withheld ? undefined : fields.get("late"),
+    rmse: withheld ? undefined : fields.get("rmse") };
+}
+
+function reviewPair(a, b, limit) {
+  if (a.withheld || b.withheld) {
+    const affected = [a.withheld ? "baseline" : "", b.withheld ? "candidate" : ""].filter(Boolean).join(" and ");
+    return { state: "review", title: "Hold for more evidence",
+      detail: `Geometry was withheld for the ${affected}. Check synchronization and matched coverage before comparison.` };
+  }
+  const delta = b.late - a.late;
+  const change = `${delta >= 0 ? "+" : ""}${formatMetres(delta)}`;
+  if (b.labels.includes("drift") || delta > limit + 1e-12) {
+    return { state: "review", title: "Inspect the candidate",
+      detail: `Late median position error changed by ${change}. Review the candidate's late interval before release.` };
+  }
+  return { state: "ready", title: "Ready for human review",
+    detail: `Late median position error changed by ${change}. A reviewer still makes the release decision.` };
+}
+
+function displayResult(state, title, detail) {
+  const label = document.createElement("strong");
+  label.textContent = title;
+  status.dataset.state = state;
+  status.replaceChildren(label, document.createTextNode(detail));
+}
+
+function render() {
+  exportText = "";
+  download.disabled = true;
+  values.replaceChildren();
+  metrics.hidden = true;
+  const error = errors.baseline || errors.candidate;
+  if (error) {
+    displayResult("review", "Check the uploaded report", error);
+    return;
+  }
+  const a = reports.baseline;
+  const b = reports.candidate;
+  if (!a || !b) {
+    displayResult("idle", "Waiting for two reports", "Upload a baseline and a candidate, or choose a synthetic pair.");
+    return;
+  }
+  const rows = [
+    ["Report", a.name, b.name],
+    ["Matched reference coverage", `${a.coverage.toFixed(1)}%`, `${b.coverage.toFixed(1)}%`],
+    ["Matched poses", a.matches, b.matches],
+    ["Timing solutions", a.timing, b.timing],
+    ["Early median position error", formatMetres(a.early), formatMetres(b.early)],
+    ["Late median position error", formatMetres(a.late), formatMetres(b.late)],
+    ["Position RMSE", formatMetres(a.rmse), formatMetres(b.rmse)],
+    ["Review findings", a.labels.join(", "), b.labels.join(", ")],
+  ];
+  for (const [name, before, after] of rows) {
+    const row = values.insertRow();
+    const heading = document.createElement("th");
+    heading.scope = "row";
+    heading.textContent = name;
+    row.append(heading);
+    row.insertCell().textContent = before;
+    row.insertCell().textContent = after;
+  }
+  metrics.hidden = false;
+  if (!comparable.checked) {
+    displayResult("idle", "Confirm the common reference", "Confirm the reports use the same reference and coordinate frame to compare them.");
+    return;
+  }
+  if (threshold.value === "" || !threshold.validity.valid) {
+    displayResult("review", "Set the late error threshold", "Enter a threshold between 0 and 10 m.");
+    return;
+  }
+  const decision = reviewPair(a, b, threshold.valueAsNumber);
+  displayResult(decision.state, decision.title, decision.detail);
+  const clean = value => String(value).replace(/[\r\n]+/g, " ").replace(/\|/g, "\\|").replace(/</g, "&lt;");
+  exportText = [
+    "# Trajectory release review", "", `**${decision.title}**`, "", decision.detail, "",
+    `Late median error increase threshold: ${threshold.valueAsNumber.toFixed(2)} m.`,
+    "The operator confirmed that the reports use the same reference and coordinate frame.", "",
+    "| Measurement | Baseline | Candidate |", "| --- | --- | --- |",
+    ...rows.map(row => `| ${row.map(clean).join(" | ")} |`), "",
+    "A human reviewer makes the release decision."
+  ].join("\n");
+  download.disabled = false;
+}
+
+async function readUpload(slot, input) {
+  if (example.value) {
+    for (const sampleSlot of ["baseline", "candidate"]) {
+      revisions[sampleSlot]++;
+      reports[sampleSlot] = null;
+      errors[sampleSlot] = "";
+    }
+  }
+  const revision = ++revisions[slot];
+  example.value = "";
+  comparable.checked = false;
+  errors[slot] = "";
+  reports[slot] = null;
+  render();
+  const file = input.files[0];
+  if (!file) return;
+  try {
+    if (file.size > 2_000_000) throw new Error("Use a report under 2 MB.");
+    const decoded = JSON.parse(await file.text());
+    if (revisions[slot] !== revision) return;
+    reports[slot] = extractApproved(decoded, file.name);
+  } catch (error) {
+    if (revisions[slot] !== revision) return;
+    errors[slot] = error instanceof SyntaxError ? "This file is not valid JSON." : error.message;
+  }
+  render();
+}
+
+function chooseExample() {
+  const selected = window.trajectoryExamples[example.value];
+  for (const slot of ["baseline", "candidate"]) {
+    revisions[slot]++;
+    errors[slot] = "";
+    reports[slot] = selected ? extractApproved(selected[slot], selected.names[slot]) : null;
+  }
+  baselineInput.value = "";
+  candidateInput.value = "";
+  comparable.checked = Boolean(selected);
+  render();
+}
+
+baselineInput.addEventListener("change", () => readUpload("baseline", baselineInput));
+candidateInput.addEventListener("change", () => readUpload("candidate", candidateInput));
+example.addEventListener("change", chooseExample);
+comparable.addEventListener("change", render);
+threshold.addEventListener("input", render);
+download.addEventListener("click", () => {
+  const url = URL.createObjectURL(new Blob([exportText], { type: "text/markdown;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.download = "trajectory-release-review.md";
+  link.href = url;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+});
+render();
+
+</script>
+</body>
+</html>
